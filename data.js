@@ -356,3 +356,12 @@ P.s_iso&&(P.s_iso.hours="11:30–14:00, 17:00–21:30, ср — выходной
 const LS=(d,id,txt)=>{const l=D[d-1].legs.find(x=>x.id===id);l&&(l.steps[0]=txt)};
 LS(5,"a","Из столовой рынка — такси 7 мин до Kyoto Station.");LS(6,"a","После завтрака 12–15 мин пешком к Kyoto Station.");LS(7,"a","После завтрака 12 мин пешком к Kyoto Station; чемодан уже в Roman-kan.");
 })();
+;(()=>{const D=window.TRIP.days;
+/* Маршрут дня совпадает с таймингом: все точки по порядку */
+D[0].path=[["kix","train"],["kyst","walk"],["color","walk"],["e_koke","walk"],["color"]];
+D[1].path=[["color","walk"],["f_yayoi","walk"],["gojo","metro"],["kara","metro"],["daigost","walk"],["daigo","walk"],["e_daiki","walk"],["daigost","metro"],["nijo","train"],["kame","taxi"],["cal","taxi"],["kame","train"],["kyst","walk"],["f_tomisen","walk"],["color"]];
+D[2].path=[["color","walk"],["gojo","metro"],["kok","bus"],["ohbus","walk"],["jikko","walk"],["hosen","walk"],["ohbus","bus"],["dera","taxi"],["f_mitarashi","walk"],["dera","train"],["gionsh","walk"],["f_izuu","walk"],["tsugu","walk"],["f_kimura","walk"],["m_nike","walk"],["f_sushitetsu","walk"],["color"]];
+D[3].path=[["color","walk"],["kyst","train"],["saga","taxi"],["tori","walk"],["otagi","walk"],["tori","walk"],["gio","walk"],["s_iso","walk"],["saga","train"],["nijo","metro"],["nijojo","walk"],["maru","walk"],["kara","metro"],["kyst","walk"],["roman","walk"],["nag","walk"],["f_kozuki","walk"],["nag"]];
+D[5].path=[["nag","walk"],["f_yayoi","walk"],["kyst","train"],["taka","bus"],["tsuka","walk"],["setsu","walk"],["e_sans","walk"],["sans","walk"],["tsuka","bus"],["taka","train"],["kyst","walk"],["nag","walk"],["roman","walk"],["f_senryo","walk"],["nag"]];
+D[6].path=[["nag","walk"],["f_yayoi","walk"],["kyst","bus"],["ginmichi","walk"],["gink","walk"],["path","walk"],["honen","walk"],["ginmichi","taxi"],["f_ichiwa","metro"],["kyst","walk"],["f_daiichi","walk"],["kyst","walk"],["f_uogashi","train"],["kix"]];
+})();
