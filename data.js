@@ -263,3 +263,96 @@ D[5].leaf="Сэтцукё: tenki.jp на 27.11 — «紅葉見頃». Главн�
 D[6].leaf="Гинкаку-дзи и Философская тропа: Kyoto City 27.11 — «見ごろ». В этом году сезон на неделю позже обычного, листва 7.12 ещё будет, частично на воде и мху.";
 T.checked=(T.checked||"")+" Листва — по отчётам 27–29.11.";
 })();
+;(()=>{const T=window.TRIP,P=T.places,D=T.days;
+/* Еда по маршруту: завтрак, обед, ужин — выбранные места; рейтинги Google Maps на 1.12.2026 */
+const R=(id,o)=>{P[id]=Object.assign({k:"food",ja:""},o)};
+R("f_yayoi",{c:"F1",ru:"Yayoiken · Gojo",en:"Yayoiken Gojo Karasuma",ja:"やよい軒 五条烏丸店",cat:"Японский завтрак-сет (тэйсёку)",rt:4.0,rn:513,ll:[34.99653,135.7601],hours:"07:00–23:00",price:"~¥800–1 200",why:"Сет как у местных по утрам: жареная рыба, яйцо, натто, тофу, мисо-суп. Заказ на автомате у входа, есть английский. У метро Gojo — по пути."});
+R("f_yoshi",{c:"F2",ru:"Yoshinoya · Karasuma Gojo",en:"Yoshinoya Karasuma Gojo",ja:"吉野家 烏丸五条店",cat:"Утренние сеты и гюдон",rt:3.7,rn:590,ll:[34.99645,135.75954],hours:"05:00–02:00",price:"~¥600–1 000",why:"Запасной завтрак рядом: сет с лососем, яйцом и натто, говядина с рисом."});
+R("f_tomisen",{c:"F3",ru:"Tomisen",en:"Tomisen",q:"Tomisen sushi Minamicho Shimogyo Kyoto",cat:"Семейная суши-лавка",rt:4.6,rn:1081,ll:[34.98786,135.75497],hours:"17:00–22:00, вс — выходной",why:"Маленькая суши-лавка пожилой пары в 7 минутах от вокзала: стойка и низкие столики на татами (снять обувь). Местные и немного туристов, цены умеренные."});
+R("f_kozuki",{c:"F4",ru:"Sushi Kaiseki Kozuki",en:"Sushi Kaiseki Kozuki",q:"Sushi Kaiseki Kozuki Yabushitacho Kyoto",cat:"Семейный суши-бар",rt:4.4,rn:1511,ll:[34.99879,135.75664],hours:"11:30–22:00, без выходных",why:"Муж и жена лепят суши прямо у стойки, порции большие. 8 минут от Nagomi."});
+R("f_mitarashi",{c:"F5",ru:"Kamo Mitarashi Chaya",en:"Kamo Mitarashi Chaya",ja:"加茂みたらし茶屋",cat:"Чайная — митараси-данго",rt:4.1,rn:1820,ll:[35.03966,135.77076],hours:"09:30–18:30, вт и ср — выходные",price:"~¥500",why:"Здесь придумали митараси-данго — рисовые шарики на шпажке в соевой глазури. У леса Тадасу-но-мори и святилища Симогамо; очередь обычно движется быстро."});
+R("f_futaba",{c:"F6",ru:"Demachi Futaba",en:"Demachi Futaba",ja:"出町ふたば",cat:"Лавка моти (с собой)",rt:4.4,rn:5397,ll:[35.0301,135.76962],hours:"08:30–17:30, вт — выходной",price:"~¥250 за штуку",why:"Знаменитые мамэ-моти с бобами, в 3 минутах от станции Demachiyanagi. Бывает длинная очередь."});
+R("f_izuu",{c:"F7",ru:"Izuu",en:"Izuu",ja:"いづう",cat:"Киотский сабадзуси (с 1781 года)",rt:4.2,rn:1376,ll:[35.00485,135.7745],hours:"11:00–22:00, вт — выходной",price:"сет-ассорти ~¥3 000",why:"Старинный киотский суши: скумбрия на прессованном рисе, хако-дзуси, инари. Дом-машия с внутренним двориком, Bib Gourmand. 9 минут пешком до кинцуги."});
+R("f_kimura",{c:"F8",ru:"Рынок Нисики · Kimura",en:"Kimura Fresh Fish (Nishiki Market)",q:"Kimura Fresh Fish Nishiki Market",cat:"Рыбный прилавок — сашими на месте",rt:4.8,rn:1057,ll:[35.00505,135.76374],hours:"10:00–17:00, вс — выходной",price:"~¥1 500–3 000",why:"Выбираешь рыбу на льду — режут сашими, можно поесть тут же. Цены уточнять при заказе и проверять чек."});
+R("f_daiyasu",{c:"F9",ru:"Daiyasu · устрицы",en:"Daiyasu (Nishiki Market)",ja:"大安",cat:"Устричный бар на рынке",rt:4.3,rn:1332,ll:[35.00495,135.76272],hours:"11:00–19:00",price:"~¥500–700 за устрицу",why:"Устрицы из разных районов Японии и сашими — стоя у стойки или за столом. Западный край рынка Нисики."});
+R("f_tanaka",{c:"F10",ru:"Tanaka Keiran · тамагояки",en:"Tanaka Keiran",ja:"田中鶏卵",cat:"Тамагояки на ходу",rt:4.3,rn:199,ll:[35.00505,135.76479],hours:"09:00–17:00",price:"~¥300–800",why:"Омлет-рулет на даси — попроси свежий, тёплый. Едят тут же у прилавка."});
+R("f_sushitetsu",{c:"F11",ru:"Sushitetsu · Понтото",en:"Sushitetsu Pontocho",ja:"すしてつ 先斗町店",cat:"Суши-стойка в переулке Понтото",rt:4.3,rn:1755,ll:[35.00822,135.77129],hours:"17:00–23:00 (сб–вс ещё 12:00–14:30), ср — выходной",price:"2 куска от ¥220",why:"Узкий переулок с фонарями, повара лепят у стойки, суши подают на бамбуковом листе. Недорого, ходят и местные. Бывает очередь — впиши имя у входа."});
+R("f_ganko",{c:"F12",ru:"Ganko Takasegawa Nijo-en",en:"Ganko Takasegawa Nijo-en",ja:"がんこ 高瀬川二条苑",cat:"Суши и японская кухня в старой вилле с садом",rt:4.2,rn:1904,ll:[35.01244,135.77068],hours:"11:00–22:00",price:"~¥3 000–6 000",why:"Бывшая вилла с прудом и садом, вечером сад подсвечен. Дороже Sushitetsu, зато вид."});
+R("f_kagome",{c:"F13",ru:"Sakedokoro Kagome",en:"Sakedokoro Kagome",ja:"酒処 かごめ",cat:"Идзакая для местных",rt:4.7,rn:167,ll:[34.99899,135.76281],hours:"17:00–22:00, вс — выходной",price:"~¥3 000–4 000",why:"11 мест: сашими, рыба на гриле, домашний сабадзуси, саке. Меню на доске — помогает переводчик в телефоне."});
+R("f_kawashin",{c:"F14",ru:"Kawashin · Син-Асахи",en:"Kawashin",ja:"川新",cat:"Местная кухня Такасимы",rt:4.2,rn:122,ll:[35.35904,136.03877],hours:"обед — часы не подтверждены, тел. 0740-25-2237",price:"~¥1 500–3 000",why:"Сет из Такасимы: рыба озера Бива, тофу на родниковой воде, угорь. Спроси попробовать фунадзуси — самый древний вид суши. 5 минут до станции Син-Асахи."});
+R("f_shozu",{c:"F15",ru:"Shozu Restaurant · Хариэ",en:"Racine Home Harie Shozu Restaurant",ja:"しょうずレストラン",q:"ラシーヌホーム針江 しょうずレストラン",cat:"Кафе в деревне Хариэ",hours:"пт–вс 11:00–20:00",price:"~¥1 000–2 000",why:"Холодный тофу на родниковой воде Хариэ и местная еда Такасимы. Прямо в деревне, но 18 минут до станции."});
+R("f_iseya",{c:"F16",ru:"Iseya · рыбный рынок",en:"Iseya (Kyoto Central Market)",ja:"伊勢屋",cat:"Столовая оптового рынка",rt:4.5,rn:65,ll:[34.99127,135.74057],hours:"05:30–12:30, ср и вс — выходные",price:"~¥1 000–1 500",why:"Столовая для работников рынка, вывески почти нет. Фирменное — магуро-дон (тунец на рисе) и мисо-суп с яйцом."});
+R("f_yoshimoto",{c:"F17",ru:"Shokusai Yoshimoto · рынок",en:"Shokusai Yoshimoto",ja:"食彩よしもと",q:"食彩よしもと 京都市中央卸売市場",cat:"Рыбные сеты на рынке",hours:"07:00–09:45, 10:30–13:45, вс — выходной",price:"сет сашими ~¥1 000",why:"Запасной вариант на рынке: сет из трёх видов сашими с закусками."});
+R("f_senryo",{c:"F18",ru:"Kyoto Sen-ryo",en:"Kyoto Sen-ryo",q:"Kyoto Sen-ryo sushi Higashikujo Muromachi",cat:"Суши-стойка у вокзала",rt:4.8,rn:1613,ll:[34.9839,135.75814],hours:"11:00–15:00, 17:00–22:30, без выходных",why:"Повара лепят перед тобой, рыба свежая; работает и в воскресенье. Южная сторона вокзала, 3 минуты от выхода Хатидзё."});
+R("f_ichiwa",{c:"F19",ru:"Ichiwa · абури-моти",en:"Ichimonjiya Wasuke (Ichiwa)",ja:"一文字屋和輔（一和）",cat:"Чайная с абури-моти — самая старая лавка Японии",rt:4.5,rn:1735,ll:[35.04533,135.74278],hours:"10:00–17:00, ср — выходной",price:"~¥600",why:"Маленькие моти на бамбуковых шпажках жарят на углях и поливают белым мисо. Подают с чаем, сидишь на татами у ворот святилища Имамия. Лавке больше 1000 лет."});
+R("f_kazariya",{c:"F20",ru:"Kazariya · абури-моти",en:"Kazariya",ja:"かざりや",cat:"Чайная с абури-моти",rt:4.5,rn:2550,ll:[35.04519,135.74278],hours:"10:00–17:00, ср — выходной",price:"~¥600",why:"Через дорогу от Ichiwa, то же блюдо и тот же формат — если там очередь."});
+R("f_daiichi",{c:"F21",ru:"Honke Daiichi Asahi · рамен",en:"Honke Daiichi Asahi",ja:"本家 第一旭 たかばし本店",cat:"Киотский рамен с 1947 года",rt:4.0,rn:9503,ll:[34.9867,135.7625],hours:"06:00–01:00, чт — выходной",price:"~¥1 000–1 500",why:"Легендарная раменная у вокзала: соевый бульон и много свинины — бери «特製ラーメン» (больше мяса). Очередь в обед 15–40 мин."});
+R("f_shinpuku",{c:"F22",ru:"Shinpuku Saikan · рамен",en:"Shinpuku Saikan Honten",ja:"新福菜館 本店",cat:"Киотский рамен — тёмный бульон",rt:4.0,rn:4747,ll:[34.98675,135.7625],hours:"09:00–20:00, ср — выходной",price:"~¥900–1 400",why:"Соседняя дверь с Daiichi Asahi: чёрный соевый бульон и знаменитый жареный рис. Очередь обычно короче."});
+R("f_uogashi",{c:"F23",ru:"Uogashi Nihonichi · вокзал",en:"Uogashi Nihonichi Kyoto Porta",ja:"魚がし日本一 京都ポルタ店",cat:"Суши-бар стоя",rt:4.6,rn:111,ll:[34.9849,135.75816],hours:"10:00–21:00",price:"~¥1 500–3 000",why:"Суши-бар без стульев — едят стоя, как в Токио. 2-й этаж вокзала у западного турникета JR: последние суши перед поездом."});
+/* Тексты без пометок про сахар */
+const W={e_koke:"Курица на углях — якитори. В здании вокзала, 10F Isetan: от поезда 3 минуты, работает допоздна.",e_niku:"Мясо, которое жаришь сам. 3 минуты от Gion-Shijo и студии кинцуги. До открытия бывает очередь.",e_tate:"Сашими, рыба на углях, овощи — киотский обеденный сет. 5 минут от мастерской Marumasu.",e_sans:"Удобно: ешь там же, где купаешься — удон, соба, карри. Рейтинг — у рёкана в целом.",e_taneya:"Красивый дом у канала, чай и местные сладости — передохнуть после лодки.",e_sushisei:"Суши-бар на 11F Isetan, рядом с Kokekokko: сашими и нигири.",e_alpl:"Еда с собой: сашими, тофу, варёные яйца, онигири. Прямо над станцией Daigo, по пути к поезду.",e_morika:"Старейшая тофу-мастерская Сагано, поставляет тофу ресторанам. Свежий тофу и соевое молоко — перекус по дороге.",e_marutake:"Оми-говядина — местный бренд: тэппан-яки, сябу-сябу или сукияки. 5 мин от канала Хатиман-бори.",e_fujino:"Тофу в 4–5 видах, горячий тофу можно добирать. Работает весь день прямо на вокзале."};
+for(const k in W)P[k]&&(P[k].why=W[k]);
+T.kitBase=(T.kitBase||[]).filter(x=>!/Без сахара и молочного/.test(x.t)).map(x=>/Перекус без сахара/.test(x.t)?{t:"Перекус: орехи, варёные яйца",w:"У храмов еды почти нет"}:x);
+D[5].kit=(D[5].kit||[]).map(x=>x&&x.t==="Своя еда: яйца, рыба, несладкий чай"?Object.assign({},x,{t:"Своя еда: яйца, рыба, чай"}):x);
+{const j=D[2].tl.find(x=>x.p==="jikko");j&&(j.w=j.w.replace(/\s*Матча со сладостью — сладость можно не есть\./,""))}
+const F=(o)=>Object.assign({k:"food"},o),SELF=(t,w)=>({t,h:"Завтрак — с собой",w,$:"¥500–800",k:"food"});
+const ST=["s_musashi_st","s_maimon","s_chojiro_av","s_daiki_tower"];
+const at=(d,fn)=>D[d-1].tl.findIndex(fn),ins=(d,i,...r)=>D[d-1].tl.splice(i,0,...r),add=(d,ids)=>ids.forEach(i=>D[d-1].pts.includes(i)||D[d-1].pts.push(i));
+/* 2 декабря */
+{const L=D[1].tl,h=L[0];h.t="06:55";h.w="3 мин до Yayoiken; после завтрака — метро Gojo рядом.";
+ins(2,1,F({t:"07:00–07:30",p:"f_yayoi",h:"Завтрак · Yayoiken",w:"Сет с рыбой, яйцом, натто и тофу. Отсюда 2 мин до метро Gojo.",$:"¥800–1 200",opts:["f_yoshi"]}));
+const l=L.find(x=>x.p==="e_daiki");l.h="Обед · Daiki Suisan";
+const d=L.find(x=>x.p==="e_rokkaku");Object.assign(d,{p:"f_tomisen",h:"Ужин · Tomisen",w:"Семейная суши-лавка, 7 мин от вокзала. Начни с сашими, потом нигири. С 17:00.",$:"¥2 500–5 000",opts:["f_kozuki","f_uogashi",...ST,"e_rokkaku"]});
+D[1].path=[["color","walk"],["f_yayoi","walk"],["gojo","metro"],["kara","metro"],["daigost","walk"],["daigo","walk"],["daigost","metro"],["nijo","train"],["kame","taxi"],["cal","taxi"],["kame","train"],["kyst","walk"],["f_tomisen","walk"],["color"]];
+add(2,["f_yayoi","f_yoshi","f_tomisen","f_kozuki","f_uogashi"])}
+/* 3 декабря */
+{const L=D[2].tl;ins(3,1,SELF("по пути","7-Eleven у Gojo: варёные яйца, salad chicken, онигири с лососем; зимой — одэн. Съесть на пересадке или на лавочке в Охаре до 09:00."));
+const r=L.find(x=>x.p==="dera");r.t="11:00–11:45";r.h="Вниз к Демати";r.w="Автобус 17 до Demachiyanagi (≈40 мин).";
+const i=L.indexOf(r)+1;const n=L.findIndex(x=>x.p==="e_niku");L.splice(n,1);
+ins(3,i,F({t:"11:50–12:25",p:"f_mitarashi",h:"Перекус · митараси-данго",w:"Такси 5 мин от Demachiyanagi. Назад 15 мин пешком через лес Тадасу-но-мори к станции. Очередь больше 20 мин — пропусти.",$:"¥500 + такси ¥800",opts:["f_futaba"]}),
+F({t:"12:45–13:45",p:"f_izuu",h:"Обед · Izuu",w:"Keihan от Demachiyanagi до Gion-Shijo (6 мин), 5 мин пешком. Киотский сабадзуси: сет-ассорти ~¥3 000. До кинцуги 9 мин.",$:"¥3 000",opts:["s_sushiro_gion","e_niku","e_uemori"]}));
+const t=L.findIndex(x=>x.p==="tsugu");ins(3,t+1,F({t:"15:45–17:00",p:"f_kimura",h:"Рынок Нисики",w:"12 мин пешком от кинцуги. Сашими у прилавка Kimura, устрицы в Daiyasu, тамагояки Tanaka Keiran. Лавки закрываются к 17–18:00.",$:"¥2 000–4 000",opts:["f_daiyasu","f_tanaka"]}));
+const m=L.find(x=>x.p==="m_nike");m.t="17:00–18:15";m.w="Одним блоком; если устал — сразу ужин.";delete m.opts;
+const c=L.findIndex(x=>x.p==="color"&&x.k==="tr");ins(3,c,F({t:"18:30",p:"f_sushitetsu",h:"Ужин · Sushitetsu",w:"Суши-стойка в переулке Понтото: суши на бамбуковом листе, 2 куска от ¥220. Начни с сашими. Очередь — впиши имя у входа.",$:"¥2 500–5 000",opts:["s_musashi_sanjo","f_ganko","s_sushiro_kawara","s_onodera"]}));
+const h=L.find(x=>x.p==="color"&&x.k==="tr");h&&(h.w="Из Понтото 25–30 мин пешком или такси ~¥1 500.");
+D[2].path=[["color","walk"],["gojo","metro"],["kok","bus"],["ohbus","walk"],["jikko","walk"],["ohbus","bus"],["dera","taxi"],["f_mitarashi","walk"],["dera","train"],["gionsh","walk"],["f_izuu","walk"],["tsugu","walk"],["f_kimura","walk"],["f_sushitetsu","walk"],["color"]];
+add(3,["f_mitarashi","f_futaba","f_izuu","f_kimura","f_daiyasu","f_tanaka","f_sushitetsu","f_ganko"])}
+/* 4 декабря */
+{const L=D[3].tl;ins(4,2,SELF("07:05","7-Eleven на вокзале: яйца, salad chicken, онигири с лососем. Поесть в поезде или у станции Сага."));
+const g=L.find(x=>x.p==="gio");g.t="10:45–11:10";g.w=g.w+" Потом 20 мин вниз к станции.";
+const e=L.findIndex(x=>x.p==="e_tate");L.splice(e,1);
+const n=L.findIndex(x=>x.p==="nijojo");L[n].t="12:17–13:00";L[n].w="JR 12:17 до Nijo, метро до Nijojo-mae. До мастерской есть запас.";
+ins(4,n,F({t:"11:30–12:10",p:"s_iso",h:"Обед · Sushi Iso",w:"Крошечный суши-бар у станции Сага, обеденные сеты. Поезд JR 12:17.",$:"¥2 000–4 000",opts:["e_tate","e_morika","e_sagano"]}));
+const s=L.findIndex(x=>x.k==="food"&&x.p==="s_musashi_st");L.splice(s,1);
+ins(4,L.length,F({t:"18:45",p:"f_kozuki",h:"Ужин · Kozuki",w:"8 мин от Nagomi. Муж и жена лепят суши у стойки, порции большие.",$:"¥3 000–5 000",opts:["f_tomisen","f_senryo",...ST]}));
+D[3].path=[["color","walk"],["kyst","train"],["saga","taxi"],["tori","walk"],["otagi","walk"],["tori","walk"],["s_iso","walk"],["saga","train"],["nijo","metro"],["nijojo","walk"],["maru","walk"],["kara","metro"],["kyst","walk"],["roman","walk"],["nag","walk"],["f_kozuki","walk"],["nag"]];
+add(4,["f_kozuki","f_tomisen","f_senryo"])}
+/* 5 декабря */
+{const L=D[4].tl,h=L[0];h.t="06:50";h.w="Пешком 20 мин (или такси 5 мин) к оптовому рыбному рынку.";delete h.leg;
+ins(5,1,F({t:"07:10–07:40",p:"f_iseya",h:"Завтрак · Iseya",w:"Столовая для работников рынка: магуро-дон и мисо-суп с яйцом.",$:"¥1 000–1 500",opts:["f_yoshimoto"]}),{t:"07:45–08:05",h:"К вокзалу",w:"Такси 7 мин до Kyoto Station (или JR от Tambaguchi одну остановку). Поезд 08:15 — Kosei Line.",$:"¥1 200",k:"tr"});
+const a=L.find(x=>x.k==="food"&&x.p==="asahi");Object.assign(a,{p:"f_kawashin",t:"11:05–12:05",h:"Обед · Kawashin",w:"5 мин от станции Син-Асахи, поезд 12:14. Рыба озера Бива, тофу на родниковой воде; спроси фунадзуси на пробу.",$:"¥1 500–3 000",opts:["f_shozu","s_umiza","e_marutake","e_taneya"]});
+const s=L.findIndex(x=>x.k==="food"&&x.p==="s_musashi_st");L.splice(s,1);
+ins(5,L.length,F({t:"18:00",p:"f_kagome",h:"Ужин · Kagome",w:"10 мин от Nagomi. Сашими, рыба на гриле, домашний сабадзуси.",$:"¥3 000–4 000",opts:["f_tomisen","f_kozuki",...ST]}));
+D[4].path=[["nag","walk"],["f_iseya","taxi"],["kyst","train"],["asahi","walk"],["harie","walk"],["f_kawashin","walk"],["asahi","train"],["yama","train"],["omist","bus"],["boat","walk"],["hbori","bus"],["omist","train"],["kyst","walk"],["nag","walk"],["f_kagome","walk"],["nag"]];
+add(5,["f_iseya","f_kawashin","f_kagome","f_tomisen","f_kozuki"])}
+/* 6 декабря */
+{const L=D[5].tl,h=L[0];h.t="06:55";h.w="7 мин до Yayoiken; после завтрака 12–15 мин пешком к вокзалу.";
+ins(6,1,F({t:"07:00–07:30",p:"f_yayoi",h:"Завтрак · Yayoiken",w:"Сет с рыбой, яйцом и натто. Поезд в Такацуки 08:00.",$:"¥800–1 200",opts:["f_yoshi"]}));
+const o=L.find(x=>x.p==="e_sans");o.h="Обед · Sansuikan";o.w="Ешь там же, где купаешься: удон, соба, карри.";
+const s=L.findIndex(x=>x.k==="food"&&x.p==="s_musashi_st");Object.assign(L[s],{p:"f_senryo",h:"Ужин · Kyoto Sen-ryo",w:"Суши-стойка у вокзала (южная сторона) — работает в воскресенье, когда семейные лавки закрыты.",$:"¥3 000–5 000",opts:["f_kozuki",...ST]});
+D[5].path=[["nag","walk"],["f_yayoi","walk"],["kyst","train"],["taka","bus"],["tsuka","walk"],["setsu","walk"],["sans","walk"],["tsuka","bus"],["taka","train"],["kyst","walk"],["f_senryo","walk"],["nag"]];
+add(6,["f_yayoi","f_yoshi","f_senryo","f_kozuki"])}
+/* 7 декабря */
+{const L=D[6].tl,h=L[0];h.t="06:55";h.w="Чемодан — в Roman-kan; 3 мин до Yayoiken.";
+ins(7,1,F({t:"07:00–07:25",p:"f_yayoi",h:"Завтрак · Yayoiken",w:"Потом 12 мин пешком к автобусу 17 у вокзала (выход Karasuma).",$:"¥800–1 200",opts:["f_yoshi"]}));
+const k=L.find(x=>x.p==="e_kisaki");Object.assign(k,{p:"f_ichiwa",t:"11:30–12:15",h:"Абури-моти · Ichiwa",w:"Такси ~20 мин от Гинкакудзи-мити к святилищу Имамия (~¥2 500). Моти на углях с белым мисо и чаем, сидишь на татами.",$:"¥600 + такси",opts:["f_kazariya","e_kisaki"]});
+const b=L.find(x=>x.k==="tr"&&x.p==="kyst"&&x.leg==="c");Object.assign(b,{t:"12:15–13:15",h:"К вокзалу",w:"Такси 10 мин до метро Kitaoji, линия Karasuma до Kyoto (15 мин). Или автобус 206 напрямую (~45 мин).",$:"¥1 300 + ¥290"});delete b.leg;
+const f=L.findIndex(x=>x.k==="free");ins(7,f,F({t:"13:15–14:15",p:"f_daiichi",h:"Обед · рамен Daiichi Asahi",w:"5 мин от вокзала. Бери «特製ラーメン» — больше свинины. Если очередь длинная — соседний Shinpuku Saikan.",$:"¥1 000–1 500",opts:["f_shinpuku"]}));
+const fr=L.find(x=>x.k==="free");fr.t="14:15–16:45";fr.h="Багаж и отдых";fr.opts=["e_tokichi"];
+ins(7,L.indexOf(fr)+1,F({t:"16:45–17:30",p:"f_uogashi",h:"Ужин · Uogashi Nihonichi",w:"Суши-бар стоя на 2-м этаже вокзала, у западного турникета JR. Последние суши перед поездом.",$:"¥1 500–3 000",opts:ST}));
+D[6].path=[["nag","walk"],["f_yayoi","walk"],["kyst","bus"],["ginmichi","walk"],["gink","walk"],["path","walk"],["ginmichi","taxi"],["f_ichiwa","metro"],["kyst","walk"],["f_daiichi","walk"],["f_uogashi","train"],["kix"]];
+add(7,["f_yayoi","f_yoshi","f_ichiwa","f_kazariya","f_daiichi","f_shinpuku","f_uogashi"])}
+P.s_iso&&(P.s_iso.hours="11:30–14:00, 17:00–21:30, ср — выходной");
+const LS=(d,id,txt)=>{const l=D[d-1].legs.find(x=>x.id===id);l&&(l.steps[0]=txt)};
+LS(5,"a","Из столовой рынка — такси 7 мин до Kyoto Station.");LS(6,"a","После завтрака 12–15 мин пешком к Kyoto Station.");LS(7,"a","После завтрака 12 мин пешком к Kyoto Station; чемодан уже в Roman-kan.");
+})();
