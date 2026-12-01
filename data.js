@@ -140,3 +140,22 @@ D[4].wear="Самый холодный день: утром +3…5°. Тёпла
 D[5].wear="Ливень с грозой: дождевик с капюшоном, непромокаемая обувь, сухой комплект в пакете.";
 D[6].wear="Дождь весь день: дождевик, обувь, которая не промокнет, сухие носки на перелёт.";
 })();
+;(()=>{const T=window.TRIP,P=T.places,D=T.days;
+P.gionsh={c:"T",k:"tr",ru:"Гион-Сидзё (Keihan)",en:"Gion-Shijo Station",ja:"祇園四条駅",ll:[35.0039,135.7723],q:"祇園四条駅",why:"Станция линии Keihan. От неё 5–8 мин пешком к студии кинцуги."};
+/* Полный основной маршрут дня по порядку: [точка, способ до следующей] */
+const W="walk",TR="train",M="metro",B="bus",X="taxi";
+const R={
+1:[["kix",TR],["kyst",W],["color"]],
+2:[["color",W],["gojo",M],["kara",M],["daigost",W],["daigo",W],["daigost",M],["nijo",TR],["kame",X],["cal",X],["kame",TR],["kyst",W],["color"]],
+3:[["color",W],["gojo",M],["kok",B],["ohbus",W],["jikko",W],["ohbus",B],["dera",TR],["gionsh",W],["tsugu",W],["color"]],
+4:[["color",W],["kyst",TR],["saga",X],["tori",W],["otagi",W],["tori",W],["saga",TR],["nijo",M],["nijojo",W],["maru",W],["kara",M],["kyst",W],["roman",W],["nag"]],
+5:[["nag",W],["kyst",TR],["asahi",W],["harie",W],["asahi",TR],["yama",TR],["omist",B],["boat",W],["hbori",B],["omist",TR],["kyst",W],["nag"]],
+6:[["nag",W],["kyst",TR],["taka",B],["tsuka",W],["setsu",W],["sans",W],["tsuka",B],["taka",TR],["kyst",W],["nag"]],
+7:[["nag",W],["kyst",B],["ginmichi",W],["gink",W],["path",W],["ginmichi",B],["kyst",TR],["kix"]]};
+for(const d of D){d.path=R[d.id];const ids=d.path.map(x=>x[0]);ids.forEach(i=>d.pts.includes(i)||d.pts.push(i));d.pts=d.pts.filter(i=>P[i]&&(P[i].k!=="tr"||ids.includes(i)))}
+{const r=D[2].tl.find(x=>x.leg==="b");r&&(r.p="dera")}
+/* Снимок прогноза (Open-Meteo, 1.12.2026 10:40) — показывается без интернета */
+T.wxAt="1.12";
+const S={1:[8,19.2,0,"преимущественно ясно",1],2:[8.6,18.4,0,"преимущественно ясно",1],3:[10.4,16.2,73,"дождь",63],4:[6.2,14.6,27,"переменная облачность",2],5:[8.3,12.5,29,"морось",51],6:[10.8,20.1,69,"гроза",96],7:[15,20.6,90,"гроза",96]};
+for(const d of D){const s=S[d.id];d.wx={min:s[0],max:s[1],p:s[2],s:s[3],c:s[4]}}
+})();
