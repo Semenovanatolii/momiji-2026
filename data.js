@@ -365,3 +365,34 @@ D[3].path=[["color","walk"],["kyst","train"],["saga","taxi"],["tori","walk"],["o
 D[5].path=[["nag","walk"],["f_yayoi","walk"],["kyst","train"],["taka","bus"],["tsuka","walk"],["setsu","walk"],["e_sans","walk"],["sans","walk"],["tsuka","bus"],["taka","train"],["kyst","walk"],["nag","walk"],["roman","walk"],["f_senryo","walk"],["nag"]];
 D[6].path=[["nag","walk"],["f_yayoi","walk"],["kyst","bus"],["ginmichi","walk"],["gink","walk"],["path","walk"],["honen","walk"],["ginmichi","taxi"],["f_ichiwa","metro"],["kyst","walk"],["f_daiichi","walk"],["kyst","walk"],["f_uogashi","train"],["kix"]];
 })();
+;(()=>{const D=window.TRIP.days;
+/* Перенос отметок «пройдено» на устойчивые ключи (место+номер повтора), до любых правок тайминга */
+try{if(!localStorage.getItem("vmig1")){for(const d of D)d.tl.forEach((r,i)=>{if(localStorage.getItem("v:"+d.id+":"+i)==="true"){const b=r.p||r.h||"";let n=0;for(let q=0;q<i;q++){const z=d.tl[q];(z.p||z.h||"")===b&&n++}localStorage.setItem("v:"+d.id+":"+b+"#"+n,"true")}});localStorage.setItem("vmig1","1")}}catch(e){}
+/* Линии и станции: номера, цвета, японские названия */
+const K={m:"K",ln:"Метро Karasuma",ja:"地下鉄烏丸線",col:"#1c9e48"},TZ={m:"T",ln:"Метро Tozai",ja:"地下鉄東西線",col:"#e8582a"},E={m:"E",ln:"JR Sagano Line",ja:"JR嵯峨野線",col:"#8e3d97"},AK={m:"A",ln:"JR Kyoto Line",ja:"JR京都線",col:"#0072bc"},AB={m:"A",ln:"JR Biwako Line",ja:"JR琵琶湖線",col:"#0072bc"},B={m:"B",ln:"JR Kosei Line",ja:"JR湖西線",col:"#1f3c88"},KH={m:"KH",ln:"Keihan",ja:"京阪本線",col:"#0e5f3d"},BUS=(n,ja)=>({m:"🚌",ln:n,ja,col:"#5b5650"});
+const S=(o,a,b,d)=>Object.assign({},o,{a,b,d}),L=(d,id)=>D[d-1].legs.find(x=>x.id===id),set=(d,id,rt,steps)=>{const l=L(d,id);if(!l)return;l.rt=rt;steps&&(l.steps=steps)};
+/* 3 декабря */
+set(3,"a",[S(K,["Gojo","五条","K10"],["Kokusaikaikan","国際会館","K01"],"Платформа «国際会館方面» (на север), до конечной ~20 мин."),S(BUS("Kyoto Bus 19","京都バス 19系統 大原行き"),["Kokusaikaikan-ekimae","国際会館駅前",""],["Ohara","大原",""],"Остановка №4. IC-карта при входе и выходе. 3.12 временное расписание (臨時ダイヤ).")]);
+set(3,"b",[S(BUS("Kyoto Bus 17","京都バス 17系統 京都駅行き"),["Ohara","大原",""],["Demachiyanagi-ekimae","出町柳駅前",""],"~40 мин. Дальше такси 5 мин к Kamo Mitarashi Chaya.")],["Около 11:00 с остановки Ohara: Kyoto Bus 17 в сторону 京都駅 (Kyoto Station).","Выйти на 出町柳駅前 (Demachiyanagi Ekimae), ~40 мин.","Такси 5 мин к Kamo Mitarashi Chaya."]);
+D[2].legs.push({id:"k1",f:"dera",to:"gionsh",m:"train",p:"¥220",dur:"~6 мин",rt:[S(KH,["Demachiyanagi","出町柳","KH42"],["Gion-Shijo","祇園四条","KH39"],"Платформа 1–2 «淀屋橋方面» (Yodoyabashi), 3 остановки.")],steps:["От чайной 15 мин пешком через лес Тадасу-но-мори к станции Demachiyanagi (вход у моста).","Keihan до Gion-Shijo, выход к улице Shijo-dori, 5 мин до Izuu."]});
+{const r=D[2].tl.find(x=>x.p==="f_izuu");r&&(r.leg="k1")}
+set(3,"c",null,["Из Понтото на юг вдоль реки Камо, через мост Годзё на запад.","25–30 мин пешком или такси ~¥1 500."]);
+/* 4 декабря */
+set(4,"b",[S(E,["Kyoto","京都","E01"],["Saga-Arashiyama","嵯峨嵐山","E08"],"Платформы 嵯峨野線 (31–33, по табло), поезд на 園部/亀岡 (Sonobe/Kameoka), ~15 мин.")]);
+set(4,"f",[S(E,["Saga-Arashiyama","嵯峨嵐山","E08"],["Nijo","二条","E04"],"Поезд на 京都 (Kyoto), 12:17 → 12:26."),S(TZ,["Nijo","二条","T15"],["Nijojo-mae","二条城前","T14"],"Платформа «六地蔵方面» (Rokujizo), 1 остановка. Выход 2.")]);
+set(4,"g",[S(K,["Karasuma Oike","烏丸御池","K08"],["Kyoto","京都","K11"],"Платформа «竹田方面» (Takeda), 3 остановки.")]);
+/* 5 декабря */
+set(5,"a",[S(B,["Kyoto","京都","B31"],["Shin-Asahi","新旭",""],"Поезд 湖西線 на 近江今津 / 永原 / 敦賀 (Omi-Imazu / Nagahara / Tsuruga). Не 琵琶湖線!")]);
+set(5,"c",[S(B,["Shin-Asahi","新旭",""],["Yamashina","山科",""],"Поезд «京都方面» (Kyoto), 12:14 → 12:53."),S(AB,["Yamashina","山科","A30"],["Omihachiman","近江八幡","A19"],"新快速 на 米原 / 近江塩津 (Maibara / Omi-Shiotsu), 13:05 → 13:34.")]);
+set(5,"d",[S(BUS("Ohmi Bus","近江鉄道バス 長命寺線"),["Omihachiman-eki","近江八幡駅 北口 6番",""],["Osugi-cho","大杉町",""],"10–15 мин; дальше 5–8 мин вдоль канала.")]);
+set(5,"e",[S(BUS("Ohmi Bus","近江鉄道バス"),["Osugi-cho","大杉町",""],["Omihachiman-eki","近江八幡駅",""],"~15:50, 10–15 мин."),S(AB,["Omihachiman","近江八幡","A19"],["Kyoto","京都","A31"],"Поезд на 京都 / 大阪 (Kyoto / Osaka), 16:24 → 17:06.")]);
+/* 6 декабря */
+set(6,"a",[S(AK,["Kyoto","京都","A31"],["Takatsuki","高槻","A38"],"Поезд на 大阪 (Osaka): 新快速 ~13 мин или 快速.")]);
+set(6,"b",[S(BUS("Takatsuki City Bus 51","高槻市営バス 51系統 塚脇行き"),["JR Takatsuki North","JR高槻駅北 2番のりば",""],["Tsukawaki","塚脇",""],"До конечной, дальше 15–20 мин вверх пешком.")]);
+set(6,"d",[S(BUS("Takatsuki City Bus","高槻市営バス 高槻駅北行き"),["Tsukawaki","塚脇",""],["JR Takatsuki North","JR高槻駅北",""],"От Sansuikan 20 мин пешком до остановки."),S(AK,["Takatsuki","高槻","A38"],["Kyoto","京都","A31"],"Поезд на 京都 (Kyoto), 15–25 мин.")]);
+/* 7 декабря */
+set(7,"a",[S(BUS("City Bus 17","市バス 17系統 銀閣寺行き"),["Kyoto Station","京都駅前 A2のりば",""],["Ginkakuji-michi","銀閣寺道",""],"Автобусная площадка у выхода Karasuma, платформа A2 (по табло). 40–55 мин.")]);
+D[6].legs.push({id:"k2",f:"f_ichiwa",to:"kyst",m:"metro",p:"¥1 300 + ¥290",dur:"~35 мин",rt:[{m:"🚕",ln:"Такси",ja:"タクシー「北大路駅まで」",col:"#5b5650",a:["Imamiya","今宮神社",""],b:["Kitaoji","北大路駅",""],d:"~10 мин."},S(K,["Kitaoji","北大路","K04"],["Kyoto","京都","K11"],"Платформа «竹田方面» (Takeda), ~15 мин.")],steps:["Такси от святилища Имамия до метро Kitaoji.","Метро Karasuma до Kyoto; выход к центральному выходу.","Запасной: автобус 206 напрямую к вокзалу (~45 мин)."]});
+{const r=D[6].tl.find(x=>x.k==="tr"&&x.h==="К вокзалу");r&&(r.leg="k2")}
+set(7,"d",[{m:"JR",ln:"Haruka",ja:"特急はるか 関西空港行き",col:"#0072bc",a:["Kyoto","京都","30番線"],b:["Kansai Airport","関西空港",""],d:"Платформа 30 (по табло). 18:00 → ~19:25."}]);
+})();
