@@ -396,3 +396,4 @@ D[6].legs.push({id:"k2",f:"f_ichiwa",to:"kyst",m:"metro",p:"¥1 300 + ¥290",dur
 {const r=D[6].tl.find(x=>x.k==="tr"&&x.h==="К вокзалу");r&&(r.leg="k2")}
 set(7,"d",[{m:"JR",ln:"Haruka",ja:"特急はるか 関西空港行き",col:"#0072bc",a:["Kyoto","京都","30番線"],b:["Kansai Airport","関西空港",""],d:"Платформа 30 (по табло). 18:00 → ~19:25."}]);
 })();
+;(()=>{const r=window.TRIP.days[5].tl.find(x=>x.p==="roman"&&x.k==="fix");r&&(r.h="Забрать стекло из студии Calore",r.w="Изделие доставят 6.12 в Nagomi: спросить посылку на ресепшене Roman-kan (там же регистрация Nagomi). Упаковать в ручную кладь.")})();
