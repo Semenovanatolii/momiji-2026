@@ -397,3 +397,4 @@ D[6].legs.push({id:"k2",f:"f_ichiwa",to:"kyst",m:"metro",p:"¥1 300 + ¥290",dur
 set(7,"d",[{m:"JR",ln:"Haruka",ja:"特急はるか 関西空港行き",col:"#0072bc",a:["Kyoto","京都","30番線"],b:["Kansai Airport","関西空港",""],d:"Платформа 30 (по табло). 18:00 → ~19:25."}]);
 })();
 ;(()=>{const r=window.TRIP.days[5].tl.find(x=>x.p==="roman"&&x.k==="fix");r&&(r.h="Забрать стекло из студии Calore",r.w="Изделие доставят 6.12 в Nagomi: спросить посылку на ресепшене Roman-kan (там же регистрация Nagomi). Упаковать в ручную кладь.")})();
+;(()=>{const d=window.TRIP.days[5],s=d.tl.find(x=>x.p==="sans"&&x.k==="fix");s&&(s.w="Подтверждено письмом 2.12: 6.12 открыто 11:30–15:00 (и 16:00–20:00), бронь не нужна. Шаттла от станции нет.");const f=d.tl.find(x=>x.p==="e_sans");f&&(f.w="Ешь там же, где купаешься: удон, соба, карри. Заказ до 13:00.");const b=d.legs.find(x=>x.id==="b");b&&(b.steps=b.steps.filter(t=>!/Шаттл/.test(t)).concat(["Шаттла Sansuikan 6.12 нет — только автобус №51."]))})();
