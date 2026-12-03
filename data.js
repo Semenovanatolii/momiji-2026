@@ -398,3 +398,38 @@ set(7,"d",[{m:"JR",ln:"Haruka",ja:"特急はるか 関西空港行き",col:"#007
 })();
 ;(()=>{const r=window.TRIP.days[5].tl.find(x=>x.p==="roman"&&x.k==="fix");r&&(r.h="Забрать стекло из студии Calore",r.w="Изделие доставят 6.12 в Nagomi: спросить посылку на ресепшене Roman-kan (там же регистрация Nagomi). Упаковать в ручную кладь.")})();
 ;(()=>{const d=window.TRIP.days[5],s=d.tl.find(x=>x.p==="sans"&&x.k==="fix");s&&(s.w="Подтверждено письмом 2.12: 6.12 открыто 11:30–15:00 (и 16:00–20:00), бронь не нужна. Шаттла от станции нет.");const f=d.tl.find(x=>x.p==="e_sans");f&&(f.w="Ешь там же, где купаешься: удон, соба, карри. Заказ до 13:00.");const b=d.legs.find(x=>x.id==="b");b&&(b.steps=b.steps.filter(t=>!/Шаттл/.test(t)).concat(["Шаттла Sansuikan 6.12 нет — только автобус №51."]))})();
+;(()=>{const T=window.TRIP,P=T.places,D=T.days;
+const R=(id,o)=>{P[id]=Object.assign({ja:""},o)};
+R("f_sukiya",{k:"food",c:"F24",ru:"Sukiya · Karasuma Shichijo",en:"Sukiya Karasuma Shichijo",ja:"すき家 烏丸七条店",cat:"Утренние сеты (рыба, яйцо, натто)",rt:3.7,rn:1174,ll:[34.98941,135.76001],hours:"04:00–03:00",price:"~¥500–900",why:"Быстрый белковый завтрак по пути к вокзалу: сет с жареным лососем, яйцом и натто, заказ через планшет. 15 минут — и дальше."});
+R("f_oq",{k:"fix",c:"OQ",ru:"Остеопат · Kyoto Osteopathy Center OQ",en:"Kyoto Osteopathy Center OQ",ja:"京都オステオパシーセンターOQ",ll:[35.00491,135.74934],q:"京都オステオパシーセンターOQ",price:"¥11 000",why:"Первичный приём остеопата, подтверждён. 466 Shichiken-cho, 2-й этаж — вход через деревянную дверь слева. Оплата на месте."});
+R("f_uniqlo",{k:"shop",c:"M2",ru:"Uniqlo · Kyoto Yodobashi",en:"UNIQLO Kyoto Yodobashi",ja:"ユニクロ 京都ヨドバシ店",ll:[34.98808,135.75946],hours:"10:00–22:00",why:"Большой Uniqlo в здании Yodobashi напротив вокзала (4-й этаж) — по пути с поезда домой. С паспортом — такс-фри."});
+R("f_uniqlo_kw",{k:"shop",c:"M3",ru:"Uniqlo · Kyoto Global Flagship",en:"UNIQLO Kyoto Global Flagship",ja:"ユニクロ 京都グローバル旗艦店",ll:[35.00786,135.76876],hours:"11:00–21:00",why:"Флагман у Кавара-мати, 5 минут от рынка Нисики — запасной вариант на 7.12."});
+R("nishiki",{k:"shop",c:"M4",ru:"Рынок Нисики · моти в подарок",en:"Nishiki Market",ja:"錦市場",ll:[35.00505,135.76474],hours:"лавки ~10:00–17:00",why:"Свежие моти домой на Кипр — в той же лавке, что понравилась 3.12. Свежие дайфуку живут 1–2 дня: купить в последний день, не класть в холодильник (твердеют)."});
+/* 4 декабря: быстрый белковый завтрак, остеопат вечером */
+{const L=D[3].tl,h=L[0];h.t="06:20";h.w="8 мин до Sukiya, после завтрака 8 мин до вокзала.";
+const s=L.findIndex(x=>x.k==="food"&&!x.p&&/Завтрак/.test(x.h));s>=0&&L.splice(s,1);
+const k=L.findIndex(x=>x.p==="kyst");L[k].t="06:55–07:05";
+L.splice(k,0,{t:"06:30–06:45",p:"f_sukiya",h:"Завтрак · Sukiya",w:"Сет с лососем, яйцом и натто (朝定食). Заказ на планшете.",$:"¥500–900",k:"food",opts:["f_yoshi"]});
+const z=L.find(x=>x.p==="f_kozuki");z.t="18:40–19:30";z.w="8 мин от Nagomi. Муж и жена лепят суши у стойки. В 19:35 выйти к остеопату (12 мин пешком).";
+L.push({t:"19:50–20:50",p:"f_oq",h:"Остеопат · Kyoto Osteopathy Center OQ",w:"Первичный приём, подтверждён. 2-й этаж, вход через деревянную дверь слева. Оплата на месте.",$:"¥11 000",k:"fix"},{t:"21:00",p:"nag",h:"Домой · Nagomi",w:"15 мин пешком или такси ~¥800.",k:"home"});
+D[3].path=D[3].path.slice(0,-1).concat([["f_oq","walk"],["nag"]]);
+const p0=D[3].path;p0.splice(1,0,["f_sukiya","walk"]);p0[0]=["color","walk"];
+D[3].pts.push("f_sukiya","f_oq");}
+/* 5 декабря: велосипед в Оми-Хатимане, Uniqlo, тренировка */
+{const L=D[4].tl,d=L.find(x=>x.p==="omist"&&x.k==="tr");Object.assign(d,{t:"13:40–14:10",h:"Велосипед к каналу",w:"Прокат «駅リンくん» в 1 мин от станции. 12–15 мин по ровным тихим улицам до лодки; велосипед оставить у Синматихама.",$:"~¥500"});
+const b=L.find(x=>x.k==="tr"&&x.p==="kyst"&&x.leg==="e");Object.assign(b,{t:"16:00–17:10",h:"На велосипеде к станции → Киото",w:"15 мин обратно к прокату, JR 16:24."});
+const legd=D[4].legs.find(x=>x.id==="d");legd.m="bike";legd.p="~¥500";legd.rt=[{m:"🚲",ln:"Велосипед",ja:"レンタサイクル 駅リンくん（近江八幡駅 北口）",col:"#467543",a:["Omihachiman Station","近江八幡駅",""],b:["Shinmachihama","新町浜",""],d:"Прокат 6:30–23:00, 1 день ~¥500 (данные NAVITIME, цену уточнить на месте). Нужен паспорт."}];
+const lege=D[4].legs.find(x=>x.id==="e");lege.m="train";lege.rt=[{m:"🚲",ln:"Велосипед",ja:"駅リンくん へ返却",col:"#467543",a:["Hachiman-bori","八幡堀",""],b:["Omihachiman Station","近江八幡駅",""],d:"~15 мин, вернуть велосипед к 16:15."},{m:"A",ln:"JR Biwako Line",ja:"JR琵琶湖線",col:"#0072bc",a:["Omihachiman","近江八幡","A19"],b:["Kyoto","京都","A31"],d:"Поезд на 京都 / 大阪 (Kyoto / Osaka), 16:24 → 17:06."}];
+const hm=L.findIndex(x=>x.p==="nag"&&x.k==="home"&&x.t==="17:10");
+L.splice(hm,1,{t:"17:10–17:50",p:"f_uniqlo",h:"Uniqlo · Yodobashi",w:"Напротив вокзала, 4-й этаж. С паспортом — такс-фри.",k:"shop"},{t:"18:00",p:"nag",h:"Домой · Nagomi",w:"12–15 мин пешком.",k:"home"},{t:"18:00–18:35",h:"Тренировка",w:"30–35 мин в номере: разминка, приседания, отжимания, планка, растяжка.",k:"free"});
+const kg=L.find(x=>x.p==="f_kagome");kg.t="18:45";const hb=L.find(x=>x.p==="hbori");hb.t="15:30–16:00";
+D[4].path=[["nag","walk"],["f_iseya","taxi"],["kyst","train"],["asahi","walk"],["harie","walk"],["f_kawashin","walk"],["asahi","train"],["yama","train"],["omist","bike"],["boat","walk"],["hbori","bike"],["omist","train"],["kyst","walk"],["f_uniqlo","walk"],["nag","walk"],["f_kagome","walk"],["nag"]];
+D[4].pts.push("f_uniqlo");}
+/* 7 декабря: моти в подарок, такс-фри; велосипед перенесён на 5.12 */
+{const L=D[6].tl,fr=L.find(x=>x.k==="free");const i=L.indexOf(fr);
+L.splice(i,0,{t:"14:15–15:30",p:"nishiki",h:"Свежие моти в подарок · рынок Нисики",w:"Метро Karasuma Kyoto K11 → Shijo K09 (2 остановки), 5 мин пешком. Купить в лавке, что понравилась 3.12.",$:"",k:"shop",opts:["f_futaba","f_uniqlo_kw"]});
+fr.t="15:30–16:45";fr.w="Обратно метро Shijo → Kyoto; забрать чемодан до 16:30.";
+const kx=L.findIndex(x=>x.k==="fix"&&x.t==="23:10");L.splice(kx,0,{t:"19:30–20:00",p:"kix",h:"Возврат такс-фри · таможня",w:"До досмотра, в общей зоне вылета: показать паспорт и покупки с такс-фри (нераспакованные, в ручной клади), чеки по каждой покупке. Налог вернут после проверки.",k:"fix"});
+D[6].path=[["nag","walk"],["f_yayoi","walk"],["kyst","bus"],["ginmichi","walk"],["gink","walk"],["path","walk"],["honen","walk"],["ginmichi","taxi"],["f_ichiwa","metro"],["kyst","walk"],["f_daiichi","walk"],["kyst","metro"],["nishiki","metro"],["kyst","walk"],["f_uogashi","train"],["kix"]];
+D[6].pts.push("nishiki","f_uniqlo_kw");D[6].bike=null;}
+})();
