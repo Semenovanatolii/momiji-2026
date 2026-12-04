@@ -658,3 +658,29 @@ const first=D.legs.find(z=>z.id==="a");first.steps[0]="От Sukiya около 4�
  Object.assign(r("e"),{h:"Автобус или такси до станции → Киото",w:"Из района канала обратно до Ōmihachiman на автобусе или такси. На JR ориентир 16:24 → 17:06, если успеваешь; иначе следующий поезд."});
  l("e").steps=["От канала вернуться к Ōmihachiman Station (近江八幡駅) на автобусе или такси. Автобус и время сверить на остановке.","JR в сторону Kyoto: ориентир 16:24 → 17:06 по расписанию; если не успеваешь, взять следующий."];
 })();
+
+;(()=> {
+ const T=window.TRIP,D=T.days.find(z=>z.id===5),P=T.places;
+ const L=id=>D.legs.find(x=>x.id===id),R=id=>D.tl.find(x=>x.leg===id);
+ const KY=["Kyoto Station","京都駅","JR-B31"],KYA=["Kyoto Station","京都駅","JR-A31"],SA=["Shin-Asahi Station","新旭駅","JR-B15"],YAB=["Yamashina Station","山科駅","JR-B30"],YAA=["Yamashina Station","山科駅","JR-A30"],OM=["Omihachiman Station","近江八幡駅","JR-A19"];
+ const bt="https://www.ohmitetudo.co.jp/bus/access/hachimanbori/";
+ const rail=(line,a,b,d)=>({m:line,ln:line==="B"?"JR Kosei Line":"JR Biwako Line",ja:line==="B"?"JR湖西線":"JR琵琶湖線",col:line==="B"?"#1f3c88":"#0072bc",a,b,d});
+ const bus=(a,b,d)=>({m:"🚌",ln:"Ohmi Bus · Chōmeiji Line",ja:"近江鉄道バス 長命寺線",col:"#5b5650",a,b,d});
+ L("a").rt=[rail("B",KY,SA,"08:15 → 09:00. Special Rapid (新快速), Tsuruga (敦賀). Ориентир: платформа 2; сверить табло.")];
+ R("a").w="Kyoto 京都駅 (JR-B31) 08:15 → Shin-Asahi 新旭駅 (JR-B15) 09:00. JR Kosei Line, Special Rapid 新快速, Tsuruga 敦賀. Платформа 2 по расписанию, сверить табло.";
+ L("c").rt=[rail("B",SA,YAB,"12:14 → 12:53. Special Rapid (新快速), Himeji (姫路)."),rail("A",YAA,OM,"13:05 → 13:34. Special Rapid (新快速), Ōmi-Shiotsu (近江塩津). На пересадке смена линии B → A.")];
+ L("c").steps=["12:14 Shin-Asahi Station 新旭駅 (JR-B15) → 12:53 Yamashina Station 山科駅 (JR-B30): JR Kosei Line 湖西線, Special Rapid 新快速, Himeji 姫路.","13:05 Yamashina Station 山科駅 (JR-A30) → 13:34 Omihachiman Station 近江八幡駅 (JR-A19): JR Biwako Line 琵琶湖線, Special Rapid 新快速, Ōmi-Shiotsu 近江塩津.","В Ямасине оставайся внутри JR. B30/A30 — одна станция на двух линиях; это коды станции, не номера платформ. Платформу смотри на табло."];
+ R("c").w="12:14 Shin-Asahi 新旭駅 (JR-B15) → 12:53 Yamashina 山科駅 (JR-B30). 13:05 Yamashina 山科駅 (JR-A30) → 13:34 Omihachiman 近江八幡駅 (JR-A19). Оба Special Rapid 新快速. Направления и шаги — по нажатию.";
+ L("d").rt=[bus(["Omihachiman Station North Exit, stand 6","近江八幡駅北口 6番のりば","JR-A19"],["Shinmachi","新町",""],"13:45 → 13:50 в сторону Chōmeiji (長命寺行). Дальше 3 мин пешком до Honobonokan 新町浜ほのぼの館; если автобус ушёл — такси.")];
+ L("e").rt=[bus(["Shinmachi / Hachiman-bori","新町／八幡堀",""],["Omihachiman Station North Exit","近江八幡駅北口","JR-A19"],"Проверить ближайший обратный автобус или взять такси."),rail("A",OM,KYA,"Ориентир: 16:24 → 17:06. Смотри по табло ближайший поезд в сторону Kyoto (京都), не привязывайся к этому рейсу.")];
+ L("e").url=bt;
+ const food=D.tl.find(x=>x.p==="f_kawashin");
+ P.d5_kawashin={...P.f_kawashin,hours:"11:00–14:00, возможны нерегулярные выходные",url:"https://oryori-kawashin.com/",why:"Рыба озера Бива и японские сеты, в 5–8 минутах от Shin-Asahi Station 新旭駅 (JR-B15). Не бронировано; спрашивай сразу, успеют ли подать."};
+ P.d5_7kyoto={k:"food",c:"F",ru:"7-Eleven · центральные турникеты Kyoto Station",en:"7-Eleven Heart-In JR Kyoto Station Central Gate",ja:"セブン-イレブン ハートイン JR京都駅中央改札口",ll:[34.98620,135.75855],ap:true,hours:"06:30–23:45",url:"https://www.dailyservice.co.jp/shop/detail/5404",why:"Зайти после Sukiya до поезда 08:15. Взять еду с собой, чтобы поесть после Хариэ: онигири с рыбой, яйцо или курицу и воду по наличию."};
+ D.pts=D.pts.map(p=>p==="f_kawashin"?"d5_kawashin":p).concat("d5_7kyoto");
+ D.path.forEach(p=>{if(p[0]==="f_kawashin")p[0]="d5_kawashin"});
+ Object.assign(food,{t:"11:25–11:55",p:"d5_kawashin",h:"Обед у станции · Kawashin, если быстро подадут",w:"После гида — короткая прогулка. Если есть время и кухня успевает, поешь рыбу или японский сет в Kawashin. В противном случае поешь то, что взял в Киото. Быть на Shin-Asahi 新旭駅 (JR-B15) к 12:05.",$:"Ориентир ¥1 500–3 000 (≈ €8,55–17,10)",opts:["d5_7kyoto"]});
+ const b=D.tl[2];b.w+=" Если нужен обед с собой, зайди в 7-Eleven у центральных турникетов.";b.opts=["d5_7kyoto"];
+ D.meals[1]="После Хариэ: Kawashin в 5–8 минутах от Shin-Asahi или еда с собой из 7-Eleven у центральных турникетов Kyoto Station. К поезду 12:14 быть у станции к 12:05.";
+ D.planb.push("Ранний поезд Shin-Asahi 11:14 не подходит после тура до 11:00: пешком к станции около 20 минут. Если нет времени на Kawashin, купленный утром перекус остаётся самым надёжным вариантом.");
+})();
