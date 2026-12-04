@@ -626,3 +626,15 @@ D.cash={items:[["Завтрак Sukiya",900],["JR до Saga-Arashiyama",240],["�
  D.legs.find(z=>z.id==="oq").steps.push("Если остался на севере и едешь сразу к Омуре: City Bus №203 от 銀閣寺道 в сторону 祇園・四条河原町 до 四条大宮. По будням есть 13:27 и 13:38; поездка около 35–40 минут, возможны пробки. ¥230 (≈ €1,30).");
  D.planb.push("Остался у Гинкаку-дзи: автобус №203 с 銀閣寺道 через Гион; выйти на 四条烏丸 для обеда или 四条大宮 для OQ. Время по табло, в пробках лучше закладывать запас.");
 })();
+
+;(()=>{const T=window.TRIP,D=T.days.find(d=>d.id===5),P=T.places;
+P.d5_station_breakfast={c:"F",k:"res",ru:"Shiokoji Café · запасной завтрак",en:"Shiokoji Cafe",ja:"塩小路カフェ",ll:[34.98618,135.75855],ap:true,cat:"Японский завтрак с рыбой",hours:"С 06:30",why:"Запасной вариант внутри турникетов JR у платформы 0. Платформа 0 — ориентир кафе, не поезда."};
+D.leave="07:00";
+D.pts=D.pts.map(id=>id==="f_iseya"?"f_sukiya":id).concat("d5_station_breakfast");
+D.path[1]=["f_sukiya","walk"];
+Object.assign(D.tl[0],{t:"07:00",w:"До Sukiya Karasuma Shichijō 12–15 минут пешком."});
+Object.assign(D.tl[1],{t:"07:15–07:40",p:"f_sukiya",h:"Завтрак · Sukiya Карасума-Ситидзё",w:"Открыто с 04:00. Сет с жареным лососем, рисом, мисо-супом и гарниром.",$:"от ¥530 (≈ €3)",opts:["d5_station_breakfast"]});
+Object.assign(D.tl[2],{t:"07:40–07:50",p:"kyst",h:"Пешком до Kyoto Station",w:"От Sukiya 4–5 минут до северного входа Karasuma. Поезд 08:15 без изменений.",$:"Бесплатно"});
+D.meals[0]="07:15 Sukiya Karasuma Shichijō. Запасной завтрак: Shiokoji Café у платформы 0, после турникетов JR.";
+const first=D.legs.find(z=>z.id==="a");first.steps[0]="От Sukiya около 4–5 минут пешком до северного входа Kyoto Station.";
+})();
