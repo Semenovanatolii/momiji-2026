@@ -533,3 +533,13 @@ D.cash={items:[["Завтрак Sukiya",900],["JR до Saga-Arashiyama",240],["�
   D.pts.push("d7_res_ichiwa","d7_res_nishiki");
   D.planb.push("По желанию: Ichiwa с абури-моти у Имамия или Нисики за свежими моти. Это альтернативы, не обязательные остановки. Если время поджимает, Fujinami на Kyoto Station.");
 })();
+
+;(()=> {
+  const T=window.TRIP,D=T.days.find(d=>d.id===7),P=T.places;
+  P.d7_omura={...P.f_oq,c:"OQ",ru:"Сота Омура · повторный приём",en:"Sota Omura · Kyoto Osteopathy Center OQ",url:"https://o-q.jp/en/",why:"Подтверждён повторный приём, 14:50–15:50. Адрес: 466 Shichikenchō, Nakagyō-ku, Kyoto 604-8366. Две минуты от Hankyu Ōmiya: восточные турникеты, выход 1 (лифт у выхода 3)."};
+  D.pts.push("d7_omura");D.detail.push("d7_omura");
+  const r=D.tl.find(z=>z.t==="14:50–15:50");
+  Object.assign(r,{p:"d7_omura",h:"Сота Омура · повторный приём",w:"Подтверждено, 60 минут. Kyoto Osteopathy Center OQ, 466 Shichikenchō, в двух минутах от Hankyu Ōmiya, выход 1.",$:"¥11 000 (≈ €63)"});
+  D.alert.t=D.alert.t.replace("14:50–15:50 личная встреча","14:50–15:50 повторный приём у Соты Омуры");
+  const tr=D.tl.find(z=>z.t==="13:30");tr.w="Заложить запас на дорогу к Kyoto Osteopathy Center OQ у Hankyu Ōmiya.";
+})();
