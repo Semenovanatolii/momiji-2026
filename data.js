@@ -543,3 +543,24 @@ D.cash={items:[["Завтрак Sukiya",900],["JR до Saga-Arashiyama",240],["�
   D.alert.t=D.alert.t.replace("14:50–15:50 личная встреча","14:50–15:50 повторный приём у Соты Омуры");
   const tr=D.tl.find(z=>z.t==="13:30");tr.w="Заложить запас на дорогу к Kyoto Osteopathy Center OQ у Hankyu Ōmiya.";
 })();
+
+;(()=> {
+  const T=window.TRIP,D=T.days.find(d=>d.id===7),P=T.places;
+  P.d7_keage={c:"T",k:"tr",ru:"Кэагэ",en:"Keage Station (T09)",ja:"蹴上駅",q:"蹴上駅 京都市営地下鉄",ll:[35.00893,135.79016],url:"https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/menu0131.htm",why:"Метро Tōzai у южного конца Философской тропы, после Нандзэн-дзи."};
+  const p=P.d7_omura;
+  p.why="Повторный приём, подтверждён на 14:50–15:50, 60 минут. Адрес: 466 Shichikenchō, Nakagyō-ku, Kyoto 604-8366, второй этаж. От Hankyu Ōmiya две минуты: восточные турникеты, выход 1 (выход 3 с лифтом). Сверху лестницы направо, ориентир — 7-Eleven справа.";
+  p.url="https://o-q.jp/en/";
+  D.pts.push("d7_keage");
+  D.legs.push({id:"oq",f:"d7_keage",to:"d7_omura",m:"metro",dur:"заложить около 45–60 мин от тропы",url:"https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/line01.htm",steps:[
+    "Если идёшь до южного конца тропы: от Нандзэн-дзи дойти до метро Keage (蹴上) и сесть на Tōzai в сторону Uzumasa Tenjingawa (太秦天神川).",
+    "Выйти на Nijōjō-mae (二条城前), дальше примерно 15 минут пешком к клинике. Если закончил прогулку у Гинкаку-дзи, можно сесть на автобус №5 до Higashiyama Sanjō и оттуда перейти в метро Tōzai, либо взять такси прямо до OQ.",
+    "Если подходишь от Hankyu Ōmiya: восточные турникеты, выход 1 (у выхода 3 лифт). Наверху направо, ориентир — 7-Eleven справа. Клиника на втором этаже: 466 Shichikenchō."
+  ]});
+  D.legs.push({id:"oqbag",f:"d7_omura",to:"roman",m:"walk",dur:"ориентир 20–25 мин пешком",steps:[
+    "Если чемодан в Roman-kan, сначала забрать там, затем идти на Kyoto Station. Ориентир для стойки — к 17:15.",
+    "Если чемодан в ASTY, в рёкан не возвращаться: идти или взять такси сразу на Kyoto Station, к южному выходу Shinkansen Hachijō. Ориентир для камеры — к 17:30."
+  ]});
+  const r=D.tl.find(z=>z.t==="13:30");Object.assign(r,{h:"Дорога к Омуре",w:"С юга тропы: метро Tōzai от Keage до Nijōjō-mae, затем пешком. Если остался у Гинкаку-дзи, автобус №5 + метро или такси. Нажми для шагов.",leg:"oq"});
+  D.tl.find(z=>z.t==="14:50–15:50").w="Подтверждено, 60 минут. Kyoto Osteopathy Center OQ, второй этаж. От Hankyu Ōmiya: восточные турникеты, выход 1 (выход 3 с лифтом), наверху направо. Ориентир: 7-Eleven справа.";
+  D.tl.find(z=>z.t==="17:15 / 17:30").leg="oqbag";
+})();
