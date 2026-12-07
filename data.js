@@ -747,3 +747,42 @@ D.kit=["Паспорт и посадочный","Ключ/квитанция и 
 D.next="KIX T1: сначала киоск tax free на 4F, если покупки зарегистрированы; затем сдача багажа.";
 D.why="Последний день без гонки: сад, футболки, приём и прямой поезд в аэропорт.";
 })();
+
+/* Final itinerary 7 December: user has stored luggage; align timeline badges and transport numbering. */
+(()=>{const T=window.TRIP,D=T.days.find(x=>x.id===7),P=T.places,L=D.tl, get=h=>L.find(r=>r.h===h);const alias=(id,base,name,k,c,extra={})=>P[id]={...P[base],ru:name,k,c,...extra};
+alias("d7_to_shop","f_uniqlo_kw","Мина Киото · остановка для Uniqlo","tr","T");
+alias("d7_to_clinic","d7_omura","Прибытие к OQ","tr","T",{why:"Вход в клинику на втором этаже."});
+alias("d7_to_lunch","d7_shinpachi","Сидзё-Карасума · к обеду","tr","T");
+alias("d7_buy_station","kyst","Магазины Kyoto Station","shop","M");
+alias("d7_luggage_done","kyst","Камера хранения на Kyoto Station","fix","Б",{why:"Чемодан уже оставлен; место известно Толе."});
+alias("d7_luggage_pickup","kyst","Забрать чемодан","fix","Б",{why:"Камера уже выбрана; место известно Толе."});
+alias("d7_terminal","kix","KIX Terminal 1 · регистрация","fix","✈",{why:"Tax Free до сдачи багажа, если покупки зарегистрированы."});
+alias("d7_flight","kix","Emirates EK317 · вылет","fix","✈",{why:"23:10, Terminal 1."});
+alias("d7_ticket","kyst","Билет HARUKA","opt","·",{why:"Туристический билет ¥2700 (≈ €15,50), не оплачен автоматически."});
+P.d7_shinpachi.why="Обед до визита к OQ: скумбрия на углях или лосось. После обеда около 15–20 минут пешком.";
+const tr=(r,p,extra)=>({...r,p,k:"tr",...extra});
+D.tl=[
+get("Завтрак"),get("Утренние покупки — опционально"),get("Чек-аут · Nagomi"),
+{...get("Оставить чемодан · Kyoto Station"),p:"d7_luggage_done",k:"fix",h:"Чемодан оставлен",w:"Уже в камере хранения на Kyoto Station; место известно.",preview:"Готово, место известно.",$:"—",opts:[]},
+get("К Гинкаку-дзи"),get("Гинкаку-дзи · Серебряный павильон"),get("Философская тропа"),
+tr(get("К Mina Kyoto"),"d7_to_shop",{t:"12:30–13:00"}),
+{...get("Uniqlo · футболки"),t:"13:00–13:20",w:"20 минут непосредственно в магазине. Mina Kyoto, B1–3F. Не задерживаться.",preview:"20 минут на футболки."},
+{t:"13:20–13:40",k:"tr",p:"d7_to_lunch",leg:"shoplunch",h:"Пешком к обеду",w:"До Shinpachi Shokudo, около 15–20 минут пешком; при задержке перекусить ближе или такси.",preview:"15–20 мин пешком.",$:"Бесплатно"},
+{t:"13:40–14:10",k:"food",p:"d7_shinpachi",h:"Обед · рыба на углях",w:"Скумбрия или лосось в Shinpachi Shokudo, японский сет. При очереди выбрать быстрый обед поблизости.",preview:"Горячая рыба, японский сет.",$:"¥1 166–1 210 (≈ €6,65–6,90)"},
+tr(get("К остеопату"),"d7_to_clinic",{t:"14:10–14:40",h:"Пешком к OQ",w:"Из Shinpachi идти на запад к клинике, около 15–20 минут. При необходимости такси. Прибыть к 14:40.",preview:"Прибыть к 14:40.",leg:"lunchclinic",$:"Бесплатно пешком"}),
+get("Сота Омура · повторный приём"),
+{...get("К Kyoto Station"),leg:"clinicstation",w:"Из OQ на Kyoto Station; пешком или такси. Чемодан уже на станции.",preview:"Пешком или такси."},
+{t:"До 17:00",k:"opt",p:"d7_ticket",h:"Купить билет HARUKA",w:"Туристический One-way Ticket на сегодня, без закреплённого времени или с местом на 18:00. Если онлайн — нужны данные пассажира и PIN, затем оплата; получить билет до посадки.",preview:"Оформить до поезда.",$:"¥2 700 (≈ €15,50)",opts:[]},
+{...get("Шоколад, необычные продукты и свежие моти"),p:"d7_buy_station",t:"16:15–17:00",w:"Шоколад, необычные продукты. Свежие моти/данго Fujinami на Hachijō 2F вне турникетов.",preview:"Шоколад, свежие моти и необычные продукты.",opts:["d7_fujinami_s"]},
+{...get("Бататные моти · если успеваешь"),t:"17:00–17:30",h:"Бататные моти",k:"food",w:"Naruto no Imoya, 2F внутри JR West Gate 西改札口. Если чемодан снаружи турникетов, не входить ради покупки: забрать чемодан первым, затем купить моти по пути к поезду. Спросить 鳴門金時のいも餅はありますか？",preview:"Внутри JR; до чемодана, если доступно."},
+{...get("Забрать чемодан"),p:"d7_luggage_pickup",k:"fix",t:"17:30–17:45",w:"Забрать в уже известной камере, затем JR. Если камера вне турникетов, моти купить после багажа.",preview:"Забрать и идти к платформе 30.",opts:[],$:"—"},
+{...get("HARUKA №49 → KIX"),k:"tr",w:"18:00 → 19:25, платформа обычно 30, проверить табло. Если опоздал — 18:30 → 19:59.",preview:"Платформа 30; резерв 18:30."},
+{...get("Терминал 1 · tax free и регистрация"),p:"d7_terminal"},{...get("Вылет Emirates EK317"),p:"d7_flight"}
+];
+const mk=(id,f,to,m,dur,steps)=>({id,f,to,m,dur,p:"",steps});
+D.legs=D.legs.filter(l=>["a","b","d","shopbus"].includes(l.id));D.legs.find(l=>l.id==="shopbus").to="d7_to_shop";D.legs.push(mk("shoplunch","f_uniqlo_kw","d7_to_lunch","walk","15–20 мин",["Пешком к Shinpachi Shokudo на Shijō-Karasuma."]),mk("lunchclinic","d7_shinpachi","d7_to_clinic","walk","15–20 мин",["На запад к OQ, 466 Shichikenchō, второй этаж."]),mk("clinicstation","d7_omura","kyst","walk","25–35 мин или такси",["Прямо на Kyoto Station, не возвращаться в рёкан."]));
+D.path=[["nag","walk"],["d7_yayoi","walk"],["nag","walk"],["d7_luggage_done","walk"],["kyst","bus"],["ginmichi","walk"],["d7_gink","walk"],["d7_path","bus"],["d7_to_shop","walk"],["f_uniqlo_kw","walk"],["d7_to_lunch","walk"],["d7_shinpachi","walk"],["d7_to_clinic","walk"],["d7_omura","walk"],["kyst","walk"],["d7_buy_station","walk"],["d7_imo","walk"],["d7_luggage_pickup","train"],["kix","walk"],["d7_terminal","walk"],["d7_flight"]];
+D.pts=[...new Set([...D.pts,...D.tl.map(r=>r.p)])];D.meals=["Завтрак по плану.","13:40–14:10 Shinpachi Shokudo, рыба на углях.","16:15–17:00 продукты и свежие моти; бататные моти 17:00–17:30 с учётом турникетов.","Ужин по желанию в аэропорту."];
+D.alert.t="Чемодан уже оставлен. Повторный приём подтверждён письмом на 14:50–15:50. Забрать чемодан в 17:30, HARUKA 18:00 (резерв 18:30), вылет 23:10.";
+D.planb=["Если не успеваешь к 13:40, быстро пообедать у Uniqlo; к 14:40 прибыть в клинику.","Если камера снаружи JR, сначала чемодан, после — бататные моти внутри West Gate.","При нехватке времени пропустить сладости, не поезд.","HARUKA 18:30 — резерв."];
+})();
